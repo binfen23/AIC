@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "AI Multi-Chat Controller",
+  "version": "1.0",
+  "description": "多平台 AI 统一控制面板",
+  "permissions": [
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.doubao.com/*",
+    "*://*.qwen.ai/*",
+    "*://assets.alicdn.com/*",
+    "*://*.kimi.com/*",
+    "*://*.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 AI 控制台"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "iframe_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.doubao.com/chat/*",
+        "*://*.qwen.ai/*",
+        "*://*.kimi.com/*",
+        "*://*.deepseek.com/*"
+      ],
+      "js": [
+        "turndown.min.js",
+        "turndown-plugin-gfm.js",
+        "platform-config.js",
+        "content.js"
+      ],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "index.html",
+        "index.js",
+        "markdown-it.min.js",
+        "platform-config.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
